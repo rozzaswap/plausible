@@ -49,6 +49,8 @@ services:
         condition: service_healthy
     volumes:
       - plausible-data:/var/lib/plausible
+    expose:
+      - "8000"
     ulimits:
       nofile:
         soft: 65535
@@ -63,9 +65,8 @@ services:
       - TOTP_VAULT_KEY
       - DISABLE_REGISTRATION
       - ENABLE_EMAIL_VERIFICATION
-      # web: https://github.com/plausible/community-edition/wiki/configuration#web
-      - HTTP_PORT
-      - HTTPS_PORT
+      # web — Coolify terminates TLS, so only HTTP_PORT is set and HTTPS_PORT is omitted
+      - HTTP_PORT=8000
       # databases: https://github.com/plausible/community-edition/wiki/configuration#database
       - DATABASE_URL
       - CLICKHOUSE_DATABASE_URL
